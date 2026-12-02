@@ -1,36 +1,18 @@
-
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>@yield('title', 'Student Management System')</title>
-
-    <link rel="stylesheet" href="{{ asset('css/students.css') }}">
+    <title>@yield('title', 'Training Institute')</title>
 </head>
-
 <body>
-
-    <nav class="navbar">
-        <h2>Student Management</h2>
-
-        <div>
-            <a href="{{ route('students.index') }}">Students</a>
-            <a href="{{ route('students.create') }}">Register</a>
-        </div>
+    <nav>
+        <a href="{{ route('students.index') }}">Students</a> |
+        <a href="{{ route('courses.index') }}">Courses</a>
     </nav>
+    <hr>
+    @if(session('success'))
+        <p>{{ session('success') }}</p>
+    @endif
 
-    <main class="container">
-
-        @yield('content')
-
-    </main>
-
-    <footer class="footer">
-        Student Management System &copy; {{ date('Y') }}
-    </footer>
-
+    @yield('content')
 </body>
 </html>
