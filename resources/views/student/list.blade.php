@@ -44,4 +44,4 @@
             @endforelse
         </tbody>
     </table>
-@endsection
+@endsection 
