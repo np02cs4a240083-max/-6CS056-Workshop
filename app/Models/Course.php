@@ -2,24 +2,22 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
-        'name',
+        'title',
+        'code',
         'description',
-        'duration',
-        'fee',
-        'difficulty',
-        'is_active',
+        'user_id',
     ];
 
-    protected function casts(): array
+    public function user()
     {
-        return [
-            'fee' => 'decimal:2',
-            'is_active' => 'boolean',
-        ];
+        return $this->belongsTo(User::class);
     }
 }

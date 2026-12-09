@@ -1,83 +1,47 @@
-@extends('layouts.app')
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Course</title>
+</head>
+<body>
+    <x-navbar />
 
-@section('title', 'Edit Course')
-
-@section('content')
     <h1>Edit Course</h1>
-    @include('partials.errors')
 
-    <form action="{{ route('courses.update', $course) }}" method="POST">
+    @if ($errors->any())
+        <div style="color: red;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form method="POST" action="{{ url('/courses/' . $course->id) }}">
         @csrf
         @method('PUT')
+
         <div>
-            <label for="name">Name</label>
-            <input
-                type="text"
-                id="name"
-                name="name"
-                value="{{ old('name', $course->name) }}"
-            >
+            <label for="code">Course Code</label>
+            <input type="text" id="code" name="code" value="{{ old('code', $course->code) }}" required>
         </div>
-        <br>
+
+        <div>
+            <label for="title">Course Title</label>
+            <input type="text" id="title" name="title" value="{{ old('title', $course->title) }}" required>
+        </div>
+
         <div>
             <label for="description">Description</label>
-            <textarea
-                id="description"
-                name="description"
-            >{{ old('description', $course->description) }}</textarea>
+            <textarea id="description" name="description">{{ old('description', $course->description) }}</textarea>
         </div>
-        <br>
-        <div>
-            <label for="duration">Duration</label>
-            <input
-                type="text"
-                id="duration"
-                name="duration"
-                value="{{ old('duration', $course->duration) }}"
-            >
-        </div>
-        <br>
-        <div>
-            <label for="fee">Fee</label>
-            <input
-                type="number"
-                step="0.01"
-                id="fee"
-                name="fee"
-                value="{{ old('fee', $course->fee) }}"
-            >
-        </div>
-        <br>
-        <div>
-            <label for="difficulty">Difficulty</label>
-            <select id="difficulty" name="difficulty">
-                @foreach(['Easy', 'Medium', 'Hard'] as $level)
-                    <option
-                        value="{{ $level }}"
-                        {{ old('difficulty', $course->difficulty ?? '') === $level ? 'selected' : '' }}
-                    >
-                        {{ $level }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-        <br>
-        <div>
-            <input type="hidden" name="is_active" value="0">
-            <label>
-                <input
-                    type="checkbox"
-                    id="is_active"
-                    name="is_active"
-                    value="1"
-                    {{ old('is_active', $course->is_active ?? true) ? 'checked' : '' }}
-                >
-                Active
-            </label>
-        </div>
-        <br>
+
         <button type="submit">Update Course</button>
     </form>
-    <br>
-    <a href="{{ route('courses.index') }}">Back to Courses</a>
-@endsection
+
+    <p><a href="{{ url('/courses') }}">Back to Courses</a></p>
+</body>
+</html>
