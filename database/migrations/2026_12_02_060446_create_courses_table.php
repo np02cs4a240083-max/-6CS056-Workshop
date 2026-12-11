@@ -6,19 +6,16 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
-    {
-        Schema::create('courses', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->text('description')->nullable();
-            $table->string('duration');
-            $table->decimal('fee', 10, 2);
-            $table->enum('difficulty', ['Easy', 'Medium', 'Hard']);
-            $table->boolean('is_active')->default(true);
-            $table->timestamps();
-        });
-    }
+    public function up()
+{
+    Schema::create('courses', function (Blueprint $table) {
+        $table->id();
+        $table->string('title');
+        $table->string('code');
+        $table->text('description')->nullable();
+        $table->timestamps();
+    });
+}
 
     public function down(): void
     {
