@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Edit Student')
@@ -78,7 +77,7 @@
             <input type="date"
                    name="date_of_birth"
                    class="form-control"
-                   value="{{ old('date_of_birth', $student->date_of_birth) }}">
+                   value="{{ old('date_of_birth', $student->date_of_birth ? $student->date_of_birth->format('Y-m-d') : '') }}">
 
             @error('date_of_birth')
                 <p class="alert-error">{{ $message }}</p>

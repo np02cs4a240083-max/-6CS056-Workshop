@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
@@ -15,17 +14,12 @@ class Student extends Model
         'date_of_birth',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'date_of_birth' => 'date',
-        ];
-    }
+    protected $casts = [
+        'date_of_birth' => 'date',
+    ];
 
-    protected function age(): Attribute
+    public function getAgeAttribute()
     {
-        return Attribute::get(function () {
-            return $this->date_of_birth ? $this->date_of_birth->age : null;
-        });
+        return $this->date_of_birth ? $this->date_of_birth->age : null;
     }
 }
