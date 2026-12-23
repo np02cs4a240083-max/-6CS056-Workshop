@@ -15,12 +15,9 @@ class Student extends Model
         'date_of_birth',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'date_of_birth' => 'date',
-        ];
-    }
+    protected $casts = [
+        'date_of_birth' => 'date',
+    ];
 
     protected function age(): Attribute
     {
