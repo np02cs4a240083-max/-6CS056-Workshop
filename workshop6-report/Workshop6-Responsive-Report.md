@@ -1,5 +1,7 @@
 # Workshop 6: Responsive Application Report
 
+[Download the formatted Word report](./Workshop6-Responsive-Report.docx).
+
 ## Summary
 
 Tailwind CSS styling is applied to the shared layout, navigation, alerts, reusable form controls, authentication pages, course and student forms, listings, and detail pages. The application was tested in the integrated browser at mobile, tablet, and desktop viewport widths.
