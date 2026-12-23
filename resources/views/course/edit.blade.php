@@ -1,47 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Course</title>
-</head>
-<body>
-    <x-navbar />
-
-    <h1>Edit Course</h1>
-
-    @if ($errors->any())
-        <div style="color: red;">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <form method="POST" action="{{ url('/courses/' . $course->id) }}">
-        @csrf
-        @method('PUT')
-
-        <div>
-            <label for="code">Course Code</label>
-            <input type="text" id="code" name="code" value="{{ old('code', $course->code) }}" required>
+<x-layouts.app>
+    <div class="mx-auto w-full max-w-2xl rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold text-gray-900">Edit Course</h1>
+            <p class="mt-1 text-sm text-gray-600">Update the course information.</p>
         </div>
 
-        <div>
-            <label for="title">Course Title</label>
-            <input type="text" id="title" name="title" value="{{ old('title', $course->title) }}" required>
-        </div>
+        <form method="POST" action="{{ route('courses.update', $course) }}" class="space-y-5">
+            @csrf
+            @method('PUT')
+            <x-form-input name="title" label="Course Title" :value="$course->title" required />
+            <x-form-input name="code" label="Course Code" :value="$course->code" required />
+            <x-form-textarea name="description" label="Description" :value="$course->description" />
 
-        <div>
-            <label for="description">Description</label>
-            <textarea id="description" name="description">{{ old('description', $course->description) }}</textarea>
-        </div>
-
-        <button type="submit">Update Course</button>
-    </form>
-
-    <p><a href="{{ url('/courses') }}">Back to Courses</a></p>
-</body>
-</html>
+            <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+                <a href="{{ route('courses.index') }}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Cancel</a>
+                <button type="submit" class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Update Course</button>
+            </div>
+        </form>
+    </div>
+</x-layouts.app>

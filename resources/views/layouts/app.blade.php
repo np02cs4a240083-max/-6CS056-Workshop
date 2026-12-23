@@ -1,33 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Training Institute')</title>
+    <title>{{ $title ?? config('app.name', 'Training Institute Management System') }}</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body>
-    <nav>
-        @auth
-            <a href="{{ route('courses.index') }}">Courses</a> |
-            <a href="{{ route('students.index') }}">Students</a> |
-            <span>Logged in as: {{ auth()->user()->name }} ({{ auth()->user()->role }})</span> |
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
-                @csrf
-                <button type="submit">Log Out</button>
-            </form>
-        @endauth
+<body class="flex min-h-screen flex-col bg-gray-50 text-gray-900 antialiased">
+    <x-navbar />
 
-        @guest
-            <a href="{{ route('login') }}">Login</a> |
-            <a href="{{ route('register') }}">Register</a>
-        @endguest
-    </nav>
-    <hr>
+    <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <x-alert />
+        {{ $slot }}
+    </main>
 
-    @if(session('success'))
-        <p><strong>{{ session('success') }}</strong></p>
-    @endif
-
-    @yield('content')
+    <x-footer />
 </body>
 </html>
